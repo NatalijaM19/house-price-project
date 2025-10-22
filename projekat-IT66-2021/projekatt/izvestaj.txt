@@ -1,0 +1,72 @@
+House Price Prediction Project
+
+Ovaj projekat koristi mašinsko učenje (Gradient Boosting i ostale modele)
+za predviđanje cena kuća na osnovu Kaggle “House Prices” dataseta.
+
+Glavni fajlovi u projektu
+- house_analysis.py — analizira i vizuelizuje podatke
+- house_train.py — trenira osnovni model
+- house_price_project.py — trenira više modela i bira najbolji
+- house_predict.py — koristi sačuvani model za predikciju
+
+
+METODE korišćene u projektu su:
+
+Za predprocesiranje podataka korišćene su metode:
+
+1.Log transformacija ciljne varijable (SalePrice)
+Smanjuje skewness u distribuciji cena, osim toga pomaže linearnim modelima da bolje predviđaju.
+
+2. Imputacija nedostajućih vrednosti
+Zamenjuje nedostajuće vrednosti u zadatku.
+
+3.Standardizacija numeričkih features
+Skalira sve numeričke features na isti opseg i obavezna je za linearne modele koje sam koristila i navela ispod.
+
+4.One-hot Encoding (kategorijski)
+Pretvara kategorijske podatke u numeričke, omogućavajući algoritmima da ih koriste.
+
+Za kreiranje features-a:
+
+5.Feature Engineering
+Kombinuje relevantne informacije radi boljeg modeliranja i interpretacije, u nastavku bih navela koji su to:
+TotalSF(Ukupna kvadratura (podrum + prizemlje + sprat)), TotalBath(Ukupan broj kupatila), Age(Starost nekretnine), IsRemodeled(Da li je renovirana), OverallGrade(Kombinovana ocena kvaliteta i stanja)
+
+Za selekciju modela korišćene su metode:
+
+6.Cross-Validation (K-Fold)
+Procena generalizacije modela, takođe, smanjuje rizik od overfitting-a.
+
+7.RandomizedSearchCV
+Kombinuje tuning i cross-validation u jednom koraku, a i omogućava nasumičnu pretragu hyperparametara umesto exhaustive pretrage.
+
+
+ALGORITMI MAŠINSKOG UČENJA korišćeni u projektu su(modeli-linearni i ensemble):
+
+1. Ridge Regression
+Koristila sam Ridge regresiju jer je dobar početni model za poređenje. 
+Primer korišćenja je kada imamo koleraciju između feature-a (npr. površina kuće i broj soba su povezani).
+Ovaj model takođe sprečava overfitting ograničavanjem uticaja prevelikih vrednosti parametara. 
+Tako da je Ridge model bila dobra osnova za sve druge modele.
+
+2. Lasso Regression
+Jer automatski bira najvažnije karakteristike kuća. Za razliku od Ridge, ona može potpuno da ukloni nebitne feature-e. 
+Ovo je pomoglo da se vidi koje su zaista bitne karakteristike za cenu. Slično Ridge-u, ali sa manje feature-a.
+Takođe, korišćen je da mogu da se vide koeficijenti.
+
+3. ElasticNet
+Ovo je kombinacija Ridge i Lasso regresije. 
+Koristila sam ga da iskoristim prednosti oba pristupa - stabilnost Ridge-a i selekciju feature-a Lasso-a.
+
+4. Random Forest
+Random Forest pravi mnogo malih stabala odlučivanja i kombinuje njihove predikcije. 
+Koristila sam ovaj model jer dobro radi sa kompleksnim podacima i ne zahteva puno pripreme. Odgovara na pitanje
+"Kako različiti faktori međusobno utiču na cenu?"
+
+5. Gradient Boosting
+Ovo je najbolji model. Radi tako što gradi modele jedan za drugim - svaki novi pokušava da popravi greške prethodnog. Sporo, ali precizno.
+Model daje odgovor na pitanje "Kako da maksimiziram tačnost predikcija?".
+
+6. XGBoost
+XGBoost je poboljšana verzija Gradient Boosting-a. Koristila sam ga jer je brži i često daje bolje rezultate. 
+Bio je blizu Gradient Boosting-u po performansama. Daje odgovor na pitanje "Može li brža implementacija da poboljša rezultate?".
